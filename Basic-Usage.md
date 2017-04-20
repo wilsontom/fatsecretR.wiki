@@ -72,6 +72,8 @@ For example; if we want to search `beer` in the fatsecret database this is done 
 
 ```R
 > fatsecretR(fatsecret, "getFood", "beer")
+```
+```R
     food_id                 name    type                  brand
 1     7682                 Beer Generic                     NA
 2    37716         Regular Beer Generic                     NA
@@ -100,6 +102,8 @@ Queries with more than word, should be separated with a + sign;
 For example;
 ```R
 > fatsecretR(fatsecret, "getFood", "baked+beans")
+```
+```R
     food_id                                   name    type             brand
 1    38218                            Baked Beans Generic                NA
 2    78908              Country Style Baked Beans   Brand       Bush's Best
@@ -122,6 +126,36 @@ For example;
 19   68789                  Homestyle Baked Beans   Brand        Van Camp's
 20   83982              Boston Recipe Baked Beans   Brand       Bush's Best
 ```
+
+The food_id code can then be used to retrieve the nutritional information of a particular item;
+
+```R
+fatsecretR(fatsecret, "getFoodID", "38218")
+```
+```R
+                        id=37545 id=45194 id=60949
+serving_description        1 cup     1 oz    100 g
+metric_serving_amount    253.000   28.350  100.000
+metric_serving_unit            g        g        g
+number_of_units            1.000    1.000  100.000
+measurement_description      cup       oz        g
+calories                     382       43      151
+carbohydrate               54.12     6.06    21.39
+protein                    14.02     1.57     5.54
+fat                        13.03     1.46     5.15
+saturated_fat              4.928    0.552    1.948
+polyunsaturated_fat        1.872    0.210    0.740
+monounsaturated_fat        5.396    0.605    2.133
+cholesterol                   13        1        5
+sodium                      1068      120      422
+potassium                    906      101      358
+fiber                       13.9      1.6      5.5
+vitamin_a                      0        0        0
+vitamin_c                      5        0        2
+calcium                       15        2        6
+iron                          28        3       11
+```
+
 
 
 
