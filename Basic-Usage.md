@@ -36,8 +36,46 @@ no timestamp available
 Your API keys can be then be added to the object;
 
 ```R
-APIkeys(fatsecret, token = "api_token", secret = "api_secret")
+> APIkeys(fatsecret, token = "api_token", secret = "api_secret")
+
+> fatsecret
+fatsecret S4 object 
+ 
+For more details, please visit https://github.com/wilsontom/fatsecretR/wiki 
+ 
+API ConsumerKey available
+ 
+API SharedSecret available
+ 
+Last timestamp: 
+no timestamp available
 ```
+
+The main method is 'fatsecretR'. This method will allow you to execute the implemented API requests. The fatsecret developers website; gives an API method reference. The names of API methods are not like-for-like in fatsecretR. 
+
+The `methods` slot in `fatsecret` gives a description of currently available methods;
+
+```R
+> fatsecret@methods
+       RESTful                 method       oauth_param signature
+1      getFood           foods.search search_expression         1
+2    getFoodID               food.get           food_id         1
+3 getFoodMonth food_entries.get_month              date         2
+4 getFoodEntry       food_entries.get              date         2
+5   getProfile            profile.get                           1
+6  makeProfile         profile.create           user_id         1
+```
+
+__method__ is the API method as described in the fatsecret API method reference and `RESTful` is the name of it's implementation in fatsecretR. __oauth_param__
+
+
+
+
+
+
+
+
+
 
 
 
