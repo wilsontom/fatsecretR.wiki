@@ -66,9 +66,62 @@ The `methods` slot in `fatsecret` gives a description of currently available met
 6  makeProfile         profile.create           user_id         1
 ```
 
-__method__ is the API method as described in the fatsecret API method reference and `RESTful` is the name of it's implementation in fatsecretR. __oauth_param__
+__method__ is the API method as described in the fatsecret API method reference and `RESTful` is the name of it's implementation in fatsecretR. __oauth_param__ is the name of the parameter which needs specifying for the method. All __oauth_param's__ must be character strings.
 
+For example; if we want to search `beer` in the fatsecret database this is done by;
 
+```R
+> fatsecretR(fatsecret, "getFood", "beer")
+    food_id                 name    type                  brand
+1     7682                 Beer Generic                     NA
+2    37716         Regular Beer Generic                     NA
+3   500175             IPA Beer   Brand           Goose Island
+4    37718           Light Beer Generic                     NA
+5   304375       Brown Ale Beer   Brand           Samuel Adams
+6   718178             Pale Ale   Brand          Sierra Nevada
+7    54560     Ultra Light Beer   Brand               Michelob
+8  1063977   Fat Tire Amber Ale   Brand    New Belgium Brewing
+9   251811       Blue Moon Beer   Brand                  Coors
+10   82480        Heineken Beer   Brand               Heineken
+11  594512                Lager   Brand          Stella Artois
+12 7844155         Belgian Beer   Brand       Delirium Tremens
+13  304373      Hefeweizen Beer   Brand           Samuel Adams
+14  551829         Corona Extra   Brand                 Corona
+15 1660947       Obsidian Stout   Brand      Deschutes Brewery
+16 1883549                 Beer   Brand              Yuengling
+17   82500   Lite Beer (Bottle)   Brand Miller Brewing Company
+18 1020320               Porter   Brand          Sierra Nevada
+19   82489 Budweiser Light Beer   Brand         Anheuser-Busch
+20  927522      Dos Equis Amber   Brand              Dos Equis
+```
+
+Queries with more than word, should be separated with a + sign; 
+
+For example;
+```R
+> fatsecretR(fatsecret, "getFood", "baked+beans")
+    food_id                                   name    type             brand
+1    38218                            Baked Beans Generic                NA
+2    78908              Country Style Baked Beans   Brand       Bush's Best
+3   268251                  Homestyle Baked Beans   Brand       Bush's Best
+4    55686                   Original Baked Beans   Brand     Bush Brothers
+5  2556949                            Baked Beans   Brand             Heinz
+6   969766 Baked Beans with Brown Sugar and Bacon   Brand Cattle Drive Gold
+7  3271808                   Original Baked Beans   Brand       Bush's Best
+8     3213                 Vegetarian Baked Beans Generic                NA
+9     3212                            Baked Beans Generic                NA
+10 1600212                   BBQ Baked Beans Side   Brand      Smokey Bones
+11   82428          Maple Cured Bacon Baked Beans   Brand       Bush's Best
+12   68791                   Original Baked Beans   Brand        Van Camp's
+13   65828                 Vegetarian Baked Beans   Brand       Bush's Best
+14   68371                        BBQ Baked Beans   Brand               KFC
+15 4432679        Hickory Brown Sugar Baked Beans   Brand    KC Masterpiece
+16   47675                            Baked Beans   Brand       Great Value
+17 4945274              Boston's Best Baked Beans   Brand               B&M
+18   67655                            Baked Beans   Brand           Hooters
+19   68789                  Homestyle Baked Beans   Brand        Van Camp's
+20   83982              Boston Recipe Baked Beans   Brand       Bush's Best
+```
 
 
 
